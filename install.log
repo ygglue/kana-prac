@@ -1,0 +1,8 @@
+[21:28:03 2026-08-07] FETCHING Version 2.44.0
+[21:28:03 2026-08-07] DOWNLOADING https://github.com/spicetify/cli/releases/download/v2.44.0/spicetify-2.44.0-darwin-arm64.tar.gz
+[21:28:05 2026-08-07] EXTRACTING /Users/eli/.spicetify/spicetify.tar.gz
+[21:28:05 2026-08-07] SETTING EXECUTABLE PERMISSIONS TO /Users/eli/.spicetify/spicetify
+[21:28:05 2026-08-07] REMOVING /Users/eli/.spicetify/spicetify.tar.gz
+[21:28:05 2026-08-07] spicetify path already set in /Users/eli/.zshrc, continuing...
+[21:28:05 2026-08-07] spicetify v2.44.0 was installed successfully to /Users/eli/.spicetify
+[21:28:05 2026-08-07] Run 'spicetify --help' to get started

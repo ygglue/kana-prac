@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Kana Practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" title="Toggle dark mode"></button>
+
+  <div class="container">
+
+    <!-- Setup -->
+    <div id="screen-setup" class="screen">
+      <h1>Kana Practice</h1>
+
+      <div class="setting-group">
+        <label>Game Mode</label>
+        <div class="segmented-control">
+          <label><input type="radio" name="gameMode" value="flashcard" checked> Flashcard</label>
+          <label><input type="radio" name="gameMode" value="word"> Word Reading</label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label>Character Set</label>
+        <div class="segmented-control">
+          <label><input type="radio" name="kanaType" value="hiragana" checked> Hiragana</label>
+          <label><input type="radio" name="kanaType" value="katakana"> Katakana</label>
+          <label><input type="radio" name="kanaType" value="both"> Both</label>
+        </div>
+      </div>
+
+      <div class="setting-group char-selector-group">
+        <div class="char-header">
+          <label>Select Characters</label>
+          <span class="char-count" id="charCount">0 selected</span>
+        </div>
+        <div class="char-actions">
+          <button type="button" class="btn-small" id="selectAllBtn">Select All</button>
+          <button type="button" class="btn-small" id="deselectAllBtn">Deselect All</button>
+        </div>
+        <div class="row-selector" id="rowSelector"></div>
+        <div class="char-grid" id="charGrid"></div>
+      </div>
+
+      <div class="setting-group" id="flashcardSettings">
+        <label for="timerDuration">Timer (seconds)</label>
+        <input type="number" id="timerDuration" value="5" min="1" max="30" step="0.5">
+      </div>
+
+      <div class="setting-group hidden" id="wordSettings">
+        <label for="wordCount">Number of Words</label>
+        <input type="number" id="wordCount" value="10" min="5" max="20" step="5">
+      </div>
+
+      <button class="btn btn-primary" id="btnStart">Start</button>
+      <div id="noWordsMsg" class="no-words-msg hidden"></div>
+    </div>
+
+    <!-- Practice -->
+    <div id="screen-practice" class="screen hidden">
+
+      <!-- Flashcard section -->
+      <div id="flashcardSection" class="practice-section">
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="timerFill"></div>
+          </div>
+          <button class="close-btn" id="closeFlashcardBtn" title="Quit">&#x2715;</button>
+        </div>
+        <div class="header-row">
+          <span id="progressText">1 / 12</span>
+          <span>Score: <strong id="scoreDisplay">0</strong> / <span id="totalQuestions">12</span></span>
+          <span class="timer-text" id="timerText">5.0s</span>
+        </div>
+
+        <div class="kana-display">
+          <div class="kana-type-badge" id="kanaTypeLabel">hiragana</div>
+          <div class="kana-char" id="kanaDisplay">あ</div>
+        </div>
+
+        <div class="choices" id="choices"></div>
+      </div>
+
+      <!-- Word section -->
+      <div id="wordSection" class="practice-section hidden">
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="wordProgressFill"></div>
+          </div>
+          <button class="close-btn" id="closeWordBtn" title="Quit">&#x2715;</button>
+        </div>
+        <div class="header-row">
+          <span id="wordProgressText">Word 1 / 10</span>
+          <span>Score: <strong id="wordScoreDisplay">0</strong> / <span id="totalWords">10</span></span>
+        </div>
+
+        <div class="word-display">
+          <div class="word-romaji" id="wordRomaji">sakana</div>
+          <div class="word-english" id="wordEnglish">fish</div>
+          <div class="word-kana hidden" id="wordKana">さかな</div>
+        </div>
+
+        <div class="word-buttons" id="wordButtons">
+          <button class="btn btn-correct" id="wordCorrectBtn"><span class="key-hint">D</span>&#x2713; Knew it</button>
+          <button class="btn btn-wrong" id="wordWrongBtn"><span class="key-hint">F</span>&#x2717; Didn't know</button>
+        </div>
+
+        <div id="wordFeedback" class="word-feedback hidden"></div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="screen-results" class="screen hidden">
+      <h1>Results</h1>
+
+      <div class="results-score">
+        <div class="score-ring">
+          <svg viewBox="0 0 140 140">
+            <circle class="ring-bg" cx="70" cy="70" r="60"/>
+            <circle class="ring-fill" id="scoreRing" cx="70" cy="70" r="60"
+              stroke-dasharray="377" stroke-dashoffset="377"/>
+          </svg>
+          <div class="score-text">
+            <span class="score-percent" id="scorePercent">0%</span>
+            <span class="score-label">Accuracy</span>
+          </div>
+        </div>
+        <div class="celebration" id="celebration"></div>
+        <div class="score-detail" id="scoreDetail">0 / 0 correct</div>
+      </div>
+
+      <div class="results-breakdown">
+        <h3 id="resultsHeading">Review</h3>
+        <div id="resultsList"></div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="btnRetry">Try Again</button>
+        <button class="btn btn-secondary" id="btnBack">Back</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Keyboard shortcut legend -->
+  <div class="shortcut-legend" id="shortcutLegend">
+    <button class="legend-close" id="legendClose" title="Hide shortcuts">&#x2715;</button>
+    <div class="legend-title">Keyboard Shortcuts</div>
+    <div class="legend-row">
+      <span class="legend-keys">
+        <span class="key-hint">A</span><span class="key-hint">S</span><span class="key-hint">D</span><span class="key-hint">F</span>
+      </span>
+      <span class="legend-desc">Choose answer</span>
+    </div>
+    <div class="legend-row">
+      <span class="legend-keys"><span class="key-hint">D</span></span>
+      <span class="legend-desc">Knew it</span>
+    </div>
+    <div class="legend-row">
+      <span class="legend-keys"><span class="key-hint">F</span></span>
+      <span class="legend-desc">Didn't know</span>
+    </div>
+  </div>
+  <button class="legend-reopen hidden" id="legendReopen" title="Show keyboard shortcuts">&#x2328;</button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
